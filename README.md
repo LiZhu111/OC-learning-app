@@ -1,4 +1,4 @@
-﻿# OC Learning App
+# OC Learning App
 
 A local-first study companion for families preparing for the NSW Opportunity Class (OC) test. This is an actively developed full-stack prototype built to explore practical product and backend engineering decisions, including question review, progress tracking, and local data handling.
 
@@ -71,4 +71,3 @@ This is a single-machine prototype. It has no accounts, family isolation, hosted
 - [中文项目说明](README.zh-CN.md)
 - [Architecture learning notes](架构学习记录.md)
 - [Implementation roadmap](实现路线.md)
-
