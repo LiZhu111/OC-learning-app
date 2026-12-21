@@ -1,98 +1,74 @@
-# OC 学习 App
+﻿# OC Learning App
 
-面向本机学习和架构练习的全栈原型。前端分为 HTML 页面、独立 CSS 和 JavaScript 文件；后端使用 Python 标准库提供 HTTP API 并发送静态资源；SQLite 保存题目、练习记录和学习计划。
+A local-first study companion for families preparing for the NSW Opportunity Class (OC) test. This is an actively developed full-stack prototype built to explore practical product and backend engineering decisions, including question review, progress tracking, and local data handling.
 
-## 启动
+The interface is bilingual (English and Chinese). Learning questions and explanations remain in Chinese. The application runs on one computer and does not require third-party Python packages.
 
-需要 Python 3.10 或更新版本，不需要安装 Python 第三方包。
+## What it does
 
-在 PowerShell 中运行：
+- Guides a learner through subject practice, diagnostic activities, timed sessions, mistake review, and study plans.
+- Stores exam profiles, questions, plans, and attempts in SQLite.
+- Grades answers on the server and returns explanations only after submission.
+- Keeps questions in draft until an adult has reviewed their content, answer, explanation, source rights, and age suitability.
+- Records question revisions and review events, and supports a downloadable SQLite backup and validated restore.
+- Offers optional AI explanations through a server-side OpenAI API call. Core practice and planning work without an API key.
 
-```powershell
-cd "C:\Users\lzhu8\OneDrive\Desktop\OC学习app"
+## Architecture
+
+```text
+Browser (HTML, CSS, JavaScript)
+        | same-origin JSON API
+Python standard-library HTTP server
+        | parameterized SQL, one connection per request
+SQLite database (local file)
+        `-- optional server-side OpenAI Responses API call
+```
+
+The backend owns answer validation and grading. Question review status is checked when building practice catalogs and again when accepting an attempt. SQLite schema changes are recorded as migrations. These choices keep the local prototype understandable while making data flow and validation responsibilities explicit.
+
+## Run locally
+
+Requires Python 3.10 or newer. From the repository root:
+
+```bash
 python backend/server.py
 ```
 
-浏览器打开 <http://127.0.0.1:8000>。首页以聊天为入口，可输入问候或使用快捷选项进入科目练习、诊断、计划、错题复习、限时挑战和进度查看。页眉可切换中文/英文操作界面，选择会保存在当前浏览器；科目练习中的题干、选项和解析保持中文。关闭服务时，在运行它的 PowerShell 窗口按 `Ctrl+C`。
+Open <http://127.0.0.1:8000>. The database is created locally at `backend/oc_app.sqlite3` and is ignored by Git.
 
-## 可选 AI 讲解
-
-AI 讲解需要 OpenAI API key。把 key 设为当前 PowerShell 窗口的环境变量，再启动服务：
+For optional AI explanations, set the key in the server's environment before starting it:
 
 ```powershell
-$env:OPENAI_API_KEY = "你的 API key"
+$env:OPENAI_API_KEY = "your-key"
 $env:OPENAI_MODEL = "gpt-4.1-mini"
 python backend/server.py
 ```
 
-密钥只由后端读取，不要写进 HTML、代码仓库或聊天消息。没有配置 key 时，普通答题、练习计划和学习记录仍可使用；AI 按钮会说明如何配置。
+Never commit API keys or local database files.
 
-## 数据与接口
+## Verification
 
-- SQLite 数据库：`backend/oc_app.sqlite3`，首次启动时创建或升级表结构。
-- 家长模式的聊天菜单可下载学习数据备份；`GET /api/backup` 使用 SQLite 在线备份 API 生成一致快照，不直接复制正在使用的数据库文件。
-- HTTP 服务并发处理请求，每个请求使用独立 SQLite 连接；连接最多等待写锁 10 秒，避免短暂并发写入立刻报 `database is locked`。这适合本机单家庭原型，不代表多用户部署的容量方案。
-- 初始题库：`backend/questions_seed.json`，共 36 道自编示例题，状态是 `draft`，尚未经过教师审核。
-- 启动时会先校验种子题的科目/知识点关联、难度覆盖、选项和答案索引；结构无效时会在写入数据库前停止并报告具体题目。
-- `GET /api/catalog?lang=zh&exam_id=...` 按考试档案读取科目、知识点和题目；OC 题库内置，自定义题库可从聊天入口导入 JSON。
-- 目录 API 只给练习页返回审核通过的中文题干与选项，不提前发送标准解析；`POST /api/attempts` 在后端再次检查审核状态，并在作答后返回判分、正确答案与解析。
-- `POST /api/exams/{id}/catalog` 校验并保存自定义考试目录；新题或内容有变化的题会标记为待审核草稿。
-- `GET /api/exams/{id}/questions` 和 `POST /api/exams/{id}/questions` 支持读取、可视化新增题目，并按原题 ID 编辑自定义题目或内置 OC 题目；有作答历史的题目不能被改写。OC 题库只开放逐题编辑，整库导入保持关闭。
-- 题目内容每次变更前都会保存旧版本快照，当前版本号与来源随题目管理接口返回；`GET /api/exams/{id}/questions/{question_id}/versions` 可读取历史版本。
-- 题目可配置最多两级中文提示；做错后先展示提示，提示看完后再显示标准解析。提示与题干、选项一样不翻译，并由家长在审核时一并检查。
-- 家长可在题库管理中下架题目；下架不会删除历史作答，也会从新练习、错题复习和复测目录排除。恢复题目会将审核状态重置为草稿。
-- `GET /api/exams/{id}/review-queue` 与 `PATCH /api/exams/{id}/questions/{question_id}/review` 支持家长查看草稿题的答案和解析，并记录审核状态及时间。
-- 审核通过前，家长需要逐项确认题干与选项、唯一正确答案、解析、来源许可和年龄适宜性；后端拒绝缺少完整清单的审核请求，并按题目版本保存审核事件，供版本记录查看。
-- 每题还记录版权状态：自编、已获授权、授权待确认、限制复用或未知。只有“自编”或“已获授权”允许进入审核通过流程；旧题和未填写状态的新题默认为未知，不会自动获得复用许可。
-- `GET /api/exams`、`POST /api/exams`、`PATCH /api/exams/{id}` 管理考试档案的年份、科目、关键日期和官方链接；首页通过聊天创建、切换、编辑或归档档案。
-- 考试档案的 `sections` 保存按科目计时配置；NSW OC 默认规则为阅读 14 题/40 分钟、数学推理 35 题/40 分钟、思维能力 30 题/30 分钟。聊天入口可启动分科限时练习；当前已审核题数不足时，界面会显示实际可用数量。
-- OC 2028 入学档案当前日程按 NSW 教育部官方页面核对，档案记录 `last_verified=2026-11-13`；日期展示和日历导出都读取档案数据，页面标注上次核对日期。
-- 中英文切换只影响操作界面，不翻译题干、选项、标准解析或 AI 讲解。AI 讲解始终使用中文；页面始终请求中文题库。
-- 练习页可放大或缩小题目显示字号；偏好保存在当前浏览器设备，不改变题目内容或作答记录。
-- 作答前可更改或清除暂存选项；只有确认提交后才写入答题记录，后端负责判分并返回解析。
-- `GET /api/progress?exam_id=...` 与 `POST /api/attempts` 读取指定考试的进度，并保存带考试档案 ID 的作答；后端验证题目、科目和知识点属于该档案，再根据数据库答案判分。
-- 知识点掌握状态按不同题目计算：每道题使用最近一次作答结果，重复练同一道题不会增加掌握证据；答题总次数、正确率和用时仍保留全部记录。
-- `GET /api/report?exam_id=...&period=7d|30d|all` 按实际答题时间汇总所有练习（包括计划外作答），返回总正确率、用时、每日答题趋势、各科近 7 天活动趋势、知识点表现、错因计数及下一步建议；家长可在聊天中的“学习进度”查看。
-- `POST /api/attempts` 返回答题记录 ID；答错后可选填 `PATCH /api/attempts/{id}/error-type`，记录读题、概念、计算、猜测或其他错因，并按考试档案校验范围。错因汇总已纳入报告 API。
-- `GET /api/retests?exam_id=...` 查找最近答错且三天后仍未答对的知识点；只有存在已审核、从未作答的新题时才给出复测建议。
-- 计划内作答会关联 `attempts.plan_id`；`GET /api/plans?exam_id=...&period=7d|30d|all` 返回该考试的计划和结果汇总。
-- `GET /api/mistakes?exam_id=...` 只提供当前考试最近仍答错的题目，用于聊天中的错题复习。
-- `/api/plans` 接口保存学习计划及其完成状态。
-- 学习空间可编辑待完成计划，也可将已完成计划重排为新的待完成计划；`PATCH /api/plans/{id}` 会在后端验证科目、知识点、题量和日期后更新 SQLite。
-- `POST /api/ai/explain` 从当前已配置考试的题库读取标准解析，再请求模型生成补充讲解；不会自动修改题库。
-- AI 讲解只在 Responses API 返回 `completed` 且包含文本输出时显示；不完整、拒绝或格式异常的响应会变成可重试的错误提示，不展示半截内容。
+Run the API contract and static-resource tests with:
 
-## 恢复数据备份
-
-恢复前先在运行服务的 PowerShell 窗口按 `Ctrl+C` 停止 App，再执行：
-
-```powershell
-python backend/restore_backup.py "C:\path\to\oc-learning-backup.sqlite3"
-python backend/server.py
-```
-
-恢复工具会检查 SQLite 完整性、必要数据表和外键；替换前会在数据库同一目录留下 `.before-restore-...sqlite3` 快照。若启动 App 时设置了 `OC_APP_DB_PATH`，恢复命令也要使用相同环境变量。
-
-## 对照计划书的 MVP 状态
-
-计划书中的三科练习、按题技能标签与分级、答题记录、错题/新题复测、分科计时、家长学习报告和人工审核题库流程已有本机实现。完整全真模拟卷按计划书放在第二阶段；当前的分科限时练习只使用本地已审核题目，不冒充完整模拟考试。
-
-技术流程已连通，内容和用户验收仍未完成：当前数据库有 36 道自编示例题，全部是草稿，尚无可供学生使用的审核题。计划书建议先准备 30–50 道审核题，并让目标年龄孩子实际完成任务、观察误操作和理解情况。审核状态不能由开发流程代替家长/教师确认；需要由内容负责人逐题核对后再开放练习。
-
-当前是单机原型，没有登录、家庭间权限隔离、云端同步或教师审核后台。审核操作记录状态，但尚不是安全权限边界；自定义题库导入只支持本地 JSON 文件，所有导入题都需成人审核。
-
-## 当前边界
-
-这是本机单家庭原型，没有登录、家庭数据隔离、云端部署、自动备份或异地备份。家长可手动下载 SQLite 快照；计划、作答、进度、错题和题库按考试档案分区；自定义题库可通过聊天导入 JSON。家长/学生切换只是界面模式，不是访问权限；题库审核状态也不构成权限边界。正式使用前应由成人逐题核对，并补齐账号、安全、自动/异地备份与部署方案。
-
-架构学习笔记见 [架构学习记录.md](架构学习记录.md)，产品路线见 [实现路线.md](实现路线.md)。
-
-## 开发验证
-
-运行本机 API 契约与静态资源冒烟测试：
-
-```powershell
+```bash
 python -m unittest discover -s tests -v
 ```
 
-测试使用临时 SQLite 文件，不读写 `backend/oc_app.sqlite3`；AI 接口使用模拟响应，不调用外部服务。测试不会要求真实 OpenAI API key。本地运行时也可通过 `OC_APP_DB_PATH` 环境变量指定数据库文件位置。
+The tests use temporary SQLite databases and mock the AI response; they do not require a real API key.
+
+## Project status and next steps
+
+The local end-to-end flows for practice, plans, attempts, review, and reporting are implemented. The included seed file contains 36 original example questions, and all are drafts. There are currently no reviewed questions ready for student practice. Content review by an adult and usability sessions with children in the target age group are still needed.
+
+The next product milestone is to review an initial set of questions, observe real users completing core tasks, and use those observations to improve the interface and content. A later milestone would add authenticated accounts, family-level access control, hosted storage, and off-device backups before supporting multiple households.
+
+## Scope and limitations
+
+This is a single-machine prototype. It has no accounts, family isolation, hosted deployment, automatic backup, or remote sync. The parent/student switch is a UI mode, not an authorization boundary. The question-review workflow records decisions but is not a security boundary. Do not use it to store sensitive information or expose it as a public service.
+
+## Project notes
+
+- [中文项目说明](README.zh-CN.md)
+- [Architecture learning notes](架构学习记录.md)
+- [Implementation roadmap](实现路线.md)
+
