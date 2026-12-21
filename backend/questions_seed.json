@@ -1,0 +1,689 @@
+{
+  "subjects": [
+    {
+      "id": "reading",
+      "name": "阅读",
+      "icon": "📚",
+      "description": "读懂文字，找到线索",
+      "sort_order": 0
+    },
+    {
+      "id": "maths",
+      "name": "数学推理",
+      "icon": "🔢",
+      "description": "发现规律，选择好方法",
+      "sort_order": 1
+    },
+    {
+      "id": "thinking",
+      "name": "思维能力",
+      "icon": "🧩",
+      "description": "观察线索，推理找答案",
+      "sort_order": 2
+    }
+  ],
+  "skills": [
+    {
+      "id": "main",
+      "subject_id": "reading",
+      "name": "主旨与要点",
+      "description": "理解文章主要讲什么",
+      "sort_order": 0
+    },
+    {
+      "id": "infer",
+      "subject_id": "reading",
+      "name": "推断与证据",
+      "description": "从线索想一想，再回文中找依据",
+      "sort_order": 1
+    },
+    {
+      "id": "vocab",
+      "subject_id": "reading",
+      "name": "词语语境",
+      "description": "根据前后句理解词语",
+      "sort_order": 2
+    },
+    {
+      "id": "text_structure",
+      "subject_id": "reading",
+      "name": "篇章结构与顺序",
+      "description": "理解事件顺序和段落组织方式",
+      "sort_order": 3
+    },
+    {
+      "id": "pattern",
+      "subject_id": "maths",
+      "name": "数列与规律",
+      "description": "找出数字怎样变化",
+      "sort_order": 0
+    },
+    {
+      "id": "word",
+      "subject_id": "maths",
+      "name": "应用题与多步计算",
+      "description": "读懂条件，分步解决问题",
+      "sort_order": 1
+    },
+    {
+      "id": "fractions",
+      "subject_id": "maths",
+      "name": "分数与数量关系",
+      "description": "比较部分和整体",
+      "sort_order": 2
+    },
+    {
+      "id": "geometry",
+      "subject_id": "maths",
+      "name": "图形与周长",
+      "description": "用边长和图形结构解决空间问题",
+      "sort_order": 3
+    },
+    {
+      "id": "logic",
+      "subject_id": "thinking",
+      "name": "逻辑关系",
+      "description": "根据条件判断谁是谁",
+      "sort_order": 0
+    },
+    {
+      "id": "sequence",
+      "subject_id": "thinking",
+      "name": "图形与序列",
+      "description": "观察形状、颜色或方向变化",
+      "sort_order": 1
+    },
+    {
+      "id": "conditions",
+      "subject_id": "thinking",
+      "name": "条件推理",
+      "description": "同时考虑多个条件",
+      "sort_order": 2
+    },
+    {
+      "id": "classification",
+      "subject_id": "thinking",
+      "name": "分类与共同特征",
+      "description": "找出事物共有的特征并正确归类",
+      "sort_order": 3
+    }
+  ],
+  "questions": [
+    {
+      "id": "main-0",
+      "skill_id": "main",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "小雨把伞借给没带伞的同学，自己淋湿了。这个故事最能说明什么？",
+      "options": [
+        "小雨乐于助人",
+        "下雨天很冷",
+        "伞的颜色漂亮"
+      ],
+      "correct_index": 0,
+      "explanation": "小雨把伞借给同学，说明她愿意帮助别人。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "main-1",
+      "skill_id": "main",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "蜜蜂飞到花朵上采集花蜜。它们在花朵之间飞来飞去时，也会把花粉带到别的花朵上，帮助植物结果。下面哪一项最能概括这段话的主要内容？",
+      "options": [
+        "蜜蜂只会采蜜",
+        "蜜蜂采蜜时也帮助植物传播花粉",
+        "花朵都很香"
+      ],
+      "correct_index": 1,
+      "explanation": "短文先写蜜蜂采集花蜜，再写它们传播花粉、帮助植物结果；第二项概括了这两个重点。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "main-2",
+      "skill_id": "main",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "以前，操场角落长满杂草，大家很少去那里玩。一天，几位同学约好一起拔草、捡垃圾。老师也帮他们种上几棵小树。后来，那个角落变得整洁又舒服，成了大家常去的地方。这段话主要写什么？",
+      "options": [
+        "操场过去很大",
+        "大家合作让环境变好",
+        "杂草长得很快"
+      ],
+      "correct_index": 1,
+      "explanation": "短文写同学们一起整理操场角落，最后让它变得整洁、受大家喜欢，重点是合作改善环境。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "infer-0",
+      "skill_id": "infer",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "小杰进门时鞋底有泥，手里还拿着湿伞。外面最可能怎样？",
+      "options": [
+        "刚下过雨",
+        "正在下雪",
+        "天气特别热"
+      ],
+      "correct_index": 0,
+      "explanation": "湿伞和泥鞋底都是下雨的线索。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "infer-1",
+      "skill_id": "infer",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "小文看了看钟，把书合上，背起书包跑向门口。可以推断她可能？",
+      "options": [
+        "要迟到了",
+        "准备睡觉",
+        "不喜欢看书"
+      ],
+      "correct_index": 0,
+      "explanation": "看钟后匆忙出门，说明她可能赶时间。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "infer-2",
+      "skill_id": "infer",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "文中说“她把最后一块面包留在盘子里，推到弟弟面前”。最有根据的推断是？",
+      "options": [
+        "她已经很饱了",
+        "她想把面包留给弟弟",
+        "她不喜欢盘子"
+      ],
+      "correct_index": 1,
+      "explanation": "动作直接显示她把食物让给弟弟；其他选项缺少证据。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "vocab-0",
+      "skill_id": "vocab",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "“风轻轻地拂过树叶。”这里的“拂”最接近哪个意思？",
+      "options": [
+        "轻轻吹过",
+        "用力撞击",
+        "快速落下"
+      ],
+      "correct_index": 0,
+      "explanation": "“风”和“轻轻地”提示是柔和地吹过。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "vocab-1",
+      "skill_id": "vocab",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "“他虽然紧张，仍然镇定地回答问题。”镇定最接近？",
+      "options": [
+        "平静",
+        "生气",
+        "兴奋"
+      ],
+      "correct_index": 0,
+      "explanation": "“虽然紧张，仍然……”表示他努力保持平静。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "vocab-2",
+      "skill_id": "vocab",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "“计划被雨打乱了，但大家随机应变，改在室内进行。”随机应变指？",
+      "options": [
+        "根据情况灵活改变做法",
+        "完全放弃计划",
+        "坚持原来的安排"
+      ],
+      "correct_index": 0,
+      "explanation": "后面改到室内说明大家根据新情况调整了安排。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "pattern-0",
+      "skill_id": "pattern",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "数列 4，7，10，13，下一项是？",
+      "options": [
+        "15",
+        "16",
+        "17"
+      ],
+      "correct_index": 1,
+      "explanation": "每次加 3，所以 13+3=16。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "pattern-1",
+      "skill_id": "pattern",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "数列 2，5，11，23，下一项是？",
+      "options": [
+        "35",
+        "46",
+        "47"
+      ],
+      "correct_index": 2,
+      "explanation": "每一项乘 2 再加 1：23×2+1=47。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "pattern-2",
+      "skill_id": "pattern",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "数列 1，4，9，16，下一项是？",
+      "options": [
+        "20",
+        "25",
+        "36"
+      ],
+      "correct_index": 1,
+      "explanation": "这是 1²、2²、3²、4²，下一项是 5²=25。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "word-0",
+      "skill_id": "word",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "每盒彩笔有 8 支，买了 3 盒，用掉 5 支，还剩多少支？",
+      "options": [
+        "19",
+        "21",
+        "24"
+      ],
+      "correct_index": 0,
+      "explanation": "先算 8×3=24，再算 24−5=19。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "word-1",
+      "skill_id": "word",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "图书馆原有 36 本书，上午借出 9 本，下午还回 4 本，现在有多少本？",
+      "options": [
+        "31",
+        "39",
+        "49"
+      ],
+      "correct_index": 0,
+      "explanation": "36−9+4=31。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "word-2",
+      "skill_id": "word",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "一辆巴士有 48 个座位，先坐上 17 人，在下一站下车 6 人又上来 12 人。空座有几个？",
+      "options": [
+        "19",
+        "25",
+        "31"
+      ],
+      "correct_index": 1,
+      "explanation": "车上人数为 17−6+12=23，空座 48−23=25。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "fractions-0",
+      "skill_id": "fractions",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "一个披萨平均分成 4 份，吃了 1 份，吃了几分之几？",
+      "options": [
+        "1/2",
+        "1/3",
+        "1/4"
+      ],
+      "correct_index": 2,
+      "explanation": "4 等份中的 1 份是 1/4。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "fractions-1",
+      "skill_id": "fractions",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "哪一个分数更大？",
+      "options": [
+        "3/8",
+        "1/2",
+        "一样大"
+      ],
+      "correct_index": 1,
+      "explanation": "1/2=4/8，4/8 大于 3/8。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "fractions-2",
+      "skill_id": "fractions",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "一条绳子长 24 米，先用去全长的 1/3，再用去 5 米，还剩多少米？",
+      "options": [
+        "11",
+        "13",
+        "16"
+      ],
+      "correct_index": 0,
+      "explanation": "先用去 24÷3=8 米，剩 24−8−5=11 米。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "logic-0",
+      "skill_id": "logic",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "小猫比小狗高，小狗比小兔高。谁最高？",
+      "options": [
+        "小猫",
+        "小狗",
+        "小兔"
+      ],
+      "correct_index": 0,
+      "explanation": "小猫高于小狗，小狗高于小兔，所以小猫最高。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "logic-1",
+      "skill_id": "logic",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "红盒比蓝盒重，绿盒比红盒轻但比蓝盒重。最轻的是？",
+      "options": [
+        "红盒",
+        "蓝盒",
+        "绿盒"
+      ],
+      "correct_index": 1,
+      "explanation": "顺序是红盒最重、绿盒其次、蓝盒最轻。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "logic-2",
+      "skill_id": "logic",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "安、贝、晨排队。安不在第一，晨在贝前面，贝不在最后。谁在第一？",
+      "options": [
+        "安",
+        "贝",
+        "晨"
+      ],
+      "correct_index": 2,
+      "explanation": "安不在第一；晨在贝前面；贝不在最后。符合条件顺序只有晨、贝、安。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "sequence-0",
+      "skill_id": "sequence",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "圆、三角形、圆、三角形、圆，接下来是？",
+      "options": [
+        "圆",
+        "三角形",
+        "正方形"
+      ],
+      "correct_index": 1,
+      "explanation": "圆和三角形交替出现。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "sequence-1",
+      "skill_id": "sequence",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "箭头依次向上、向右、向下、向左，接下来朝哪？",
+      "options": [
+        "向上",
+        "向右",
+        "向下"
+      ],
+      "correct_index": 0,
+      "explanation": "方向每次顺时针转 90 度，下一次向上。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "sequence-2",
+      "skill_id": "sequence",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "图案按“红圆、蓝方、红圆、蓝方……”排列，第 11 个图案是什么？",
+      "options": [
+        "红圆",
+        "蓝方",
+        "无法判断"
+      ],
+      "correct_index": 0,
+      "explanation": "奇数位置都是红圆，第 11 个是红圆。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "conditions-0",
+      "skill_id": "conditions",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "盒子里有红球和蓝球。摸出的不是红球，可能是什么颜色？",
+      "options": [
+        "蓝色",
+        "绿色",
+        "黄色"
+      ],
+      "correct_index": 0,
+      "explanation": "已知只有红球和蓝球，不是红球就只能是蓝球。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "conditions-1",
+      "skill_id": "conditions",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "三人中只有一人带了帽子。小明没带，小丽没带。谁带了？",
+      "options": [
+        "小明",
+        "小丽",
+        "小华"
+      ],
+      "correct_index": 2,
+      "explanation": "只有一人带帽，小明和小丽都没带，因此是小华。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "conditions-2",
+      "skill_id": "conditions",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "四张卡片写着 2、4、6、8，排成一排。2 在最左边，6 紧挨在 8 左边，4 不在最右边。最右边是哪张？",
+      "options": [
+        "2",
+        "6",
+        "8"
+      ],
+      "correct_index": 2,
+      "explanation": "6 和 8 必须按顺序相邻；2 已在最左，4 又不能在最右，因此只能是 2、4、6、8，最右边是 8。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "text_structure-0",
+      "skill_id": "text_structure",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "小安先把土装进花盆，再放入种子并盖上一层薄土，最后浇水。她第一步做什么？",
+      "options": ["把土装进花盆", "放入种子", "给花盆浇水"],
+      "correct_index": 0,
+      "explanation": "短文用“先、再、最后”表示步骤顺序，第一步是把土装进花盆。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "text_structure-1",
+      "skill_id": "text_structure",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "花园里先出现一颗小芽。过了一段时间，幼苗长出了叶子。后来，它开出了花。作者主要按什么顺序介绍植物的变化？",
+      "options": ["从结果倒回原因", "按生长时间先后", "按花朵颜色分类"],
+      "correct_index": 1,
+      "explanation": "发芽、长叶、开花是植物生长的先后阶段，因此短文按时间顺序组织。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "text_structure-2",
+      "skill_id": "text_structure",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "一场大雨后，操场积了很多水，同学们不能在那里活动。大家发现排水口被树叶堵住了，便一起把树叶清理干净。水排走后，操场又可以使用了。这段话的组织关系最接近哪一种？",
+      "options": ["问题、解决办法、结果", "人物外貌、对话、心情", "不同物品的分类清单"],
+      "correct_index": 0,
+      "explanation": "开头说明积水造成的问题，中间写清理排水口的办法，结尾写问题解决后的结果。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "geometry-0",
+      "skill_id": "geometry",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "一个正方形每条边长 5 厘米，它的周长是多少？",
+      "options": ["10 厘米", "20 厘米", "25 厘米"],
+      "correct_index": 1,
+      "explanation": "正方形有 4 条相等的边，周长是 4 × 5 = 20 厘米。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "geometry-1",
+      "skill_id": "geometry",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "一个长方形长 8 厘米、宽 5 厘米。它的周长是多少？",
+      "options": ["13 厘米", "26 厘米", "40 厘米"],
+      "correct_index": 1,
+      "explanation": "长方形有两条长和两条宽，周长是 8 + 5 + 8 + 5 = 26 厘米。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "geometry-2",
+      "skill_id": "geometry",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "用 4 行、每行 5 个边长为 1 厘米的小正方形拼成一个长方形。拼好后的外边界周长是多少？",
+      "options": ["18 厘米", "20 厘米", "40 厘米"],
+      "correct_index": 0,
+      "explanation": "拼成的长方形长 5 厘米、宽 4 厘米，外边界周长是 5 + 4 + 5 + 4 = 18 厘米；内部相邻边不算外周长。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "classification-0",
+      "skill_id": "classification",
+      "level": 0,
+      "difficulty": "基础",
+      "type": "multiple_choice",
+      "prompt": "苹果、梨、香蕉和胡萝卜中，哪三个通常归为水果？",
+      "options": ["苹果、梨、香蕉", "梨、香蕉、胡萝卜", "苹果、香蕉、胡萝卜"],
+      "correct_index": 0,
+      "explanation": "苹果、梨和香蕉都是水果；胡萝卜通常归为蔬菜。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "classification-1",
+      "skill_id": "classification",
+      "level": 1,
+      "difficulty": "进阶",
+      "type": "multiple_choice",
+      "prompt": "鲸、海豚和鲨鱼都是生活在水里的动物。哪一对都用肺呼吸，并且会哺育幼崽？",
+      "options": ["鲸和海豚", "鲸和鲨鱼", "海豚和鲨鱼"],
+      "correct_index": 0,
+      "explanation": "鲸和海豚是哺乳动物，用肺呼吸并哺育幼崽；鲨鱼是鱼类。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    },
+    {
+      "id": "classification-2",
+      "skill_id": "classification",
+      "level": 2,
+      "difficulty": "挑战",
+      "type": "multiple_choice",
+      "prompt": "观察到麻雀、鸽子和蝴蝶。若按“身体有羽毛”分类，哪一组应该放在一起？",
+      "options": ["麻雀和鸽子", "鸽子和蝴蝶", "麻雀和蝴蝶"],
+      "correct_index": 0,
+      "explanation": "麻雀和鸽子都是鸟类，身体有羽毛；蝴蝶没有羽毛。",
+      "source": "项目自编示例题",
+      "review_status": "draft"
+    }
+  ]
+}
